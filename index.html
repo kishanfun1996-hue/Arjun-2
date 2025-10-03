@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Hello, World!</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+      <h1 class="title">Hello World !</h1>
+      <h2 class="title">ARJUN HOSPITALITY SARVICE </h2>
+      <p id="currentTime"></p>
+      <script src="script.js"></script>
+  </body>
+</html<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Restaurant Menu</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; background:#fffdf5; }
+    .hidden { display: none; }
+    h1 { color: darkgreen; text-align:center; }
+    h2 { color: brown; margin-top:20px; }
+    ul { list-style: none; padding: 0; }
+    li { margin: 5px 0; padding:5px; background:#f9f9f9; border-radius:5px; }
+    button { margin-left: 10px; cursor:pointer; }
+    .locker { background: #f4f4f4; padding: 20px; width: 300px; border:1px solid #ccc; }
+    .adminBox { margin-top:20px; padding:15px; background:#eef5ee; border-radius:8px; }
+  </style>
+</head>
+<body>
+
+  <h1>Today Menu</h1>
+
+  <!-- Customer Menu -->
+  <div id="customerMenu">
+    <div class="category"><h2>1. Veg Lunch</h2><ul id="vegLunch"></ul></div>
+    <div class="category"><h2>2. Non-Veg Lunch</h2><ul id="nonVegLunch"></ul></div>
+    <div class="category"><h2>3. Veg Combo</h2><ul id="vegCombo"></ul></div>
+    <div class="category"><h2>4. Non-Veg Combo</h2><ul id="nonVegCombo"></ul></div>
+    <div class="category"><h2>5. Pav Bhaji</h2><ul id="pavBhaji"></ul></div>
+    <div class="category"><h2>6. Chinese Counter</h2><ul id="chinese"></ul></div>
+    <div class="category"><h2>7. Diet Lunch</h2><ul id="dietLunch"></ul></div>
+    <div class="category"><h2>8. Juice Counter</h2><ul id="juice"></ul></div>
+    <div class="category"><h2>9. Frankie Counter</h2><ul id="frankie"></ul></div>
+    <div class="category"><h2>10. Chat Counter</h2><ul id="chat"></ul></div>
+    <div class="category"><h2>11. Sandwich Counter</h2><ul id="sandwich"></ul></div>
+    <div class="category"><h2>12. Bistro Counter</h2><ul id="bistro"></ul></div>
+  </div>
+
+  <hr>
+
+  <!-- Admin Locker -->
+  <div class="locker" id="locker">
+    <h2>🔒 Admin Login</h2>
+    <input type="password" id="password" placeholder="Enter Password">
+    <button onclick="unlockAdmin()">Login</button>
+    <p id="error" style="color:red;"></p>
+  </div>
+
+  <!-- Admin Panel -->
+  <div id="adminPanel" class="hidden">
+    <h2>🛠️ Admin Panel</h2>
+
+    <div class="adminBox">
+      <select id="categorySelect">
+        <option value="vegLunch">Veg Lunch</option>
+        <option value="nonVegLunch">Non-Veg Lunch</option>
+        <option value="vegCombo">Veg Combo</option>
+        <option value="nonVegCombo">Non-Veg Combo</option>
+        <option value="pavBhaji">Pav Bhaji</option>
+        <option value="chinese">Chinese Counter</option>
+        <option value="dietLunch">Diet Lunch</option>
+        <option value="juice">Juice Counter</option>
+        <option value="frankie">Frankie Counter</option>
+        <option value="chat">Chat Counter</option>
+        <option value="sandwich">Sandwich Counter</option>
+        <option value="bistro">Bistro Counter</option>
+      </select>
+
+      <input type="text" id="newItem" placeholder="Enter Dish Name">
+      <button onclick="addItem()">Add Item</button>
+    </div>
+  </div>
+
+  <script>
+    // Admin Login
+    function unlockAdmin() {
+      let pass = document.getElementById("password").value;
+      if (pass === "admin123") {  // 👈 set password here
+        document.getElementById("locker").style.display = "none";
+        document.getElementById("adminPanel").classList.remove("hidden");
+      } else {
+        document.getElementById("error").textContent = "❌ Wrong Password!";
+      }
+    }
+
+    // Add Item in category
+    function addItem() {
+      let category = document.getElementById("categorySelect").value;
+      let itemName = document.getElementById("newItem").value;
+
+      if (itemName.trim() === "") return;
+
+      let li = document.createElement("li");
+      li.textContent = itemName;
+
+      // Remove button (only admin)
+      let removeBtn = document.createElement("button");
+      removeBtn.textContent = "❌";
+      removeBtn.onclick = () => li.remove();
+
+      li.appendChild(removeBtn);
+      document.getElementById(category).appendChild(li);
+
+      document.getElementById("newItem").value = "";
+    }
+  </script>
+
+</body>
+</html>
